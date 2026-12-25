@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import Person from '../components/Person.astro';
+import { email, projects, funnel, clocks, speed, jobs, tools, steps } from '../data/site';
+import cut from '../assets/photos/read-cut.webp';
+import { quiz, limits } from '../data/quiz';
+import { turnstileKey } from '../data/turnstile';
+---
+<Base>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="nav" id="nav">
+  <a class="me" href="#top">Basurah</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a class="wide" href="#about">About</a><a class="wide" href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <i class="bar" id="bar" aria-hidden="true"></i>
+</header>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main id="top">
+<section class="hero pin" data-scene="hero" style="--len:2.7">
+  <div class="stage">
+    <Person id="read" alt="Muhammad Basurah reading a magazine in a café" eager />
+    <h1 aria-label="Muhammad Basurah"><span aria-hidden="true">Muhammad</span> <span aria-hidden="true">Basurah</span></h1>
+    <img class="over" src={cut.src} width={cut.width} height={cut.height} alt="">
+    <div class="strip">
+      <p>Front-end engineer in Indonesia. Five years and counting of websites for teams in Australia, Canada and the US.</p>
+      <p class="go"><a class="btn solid" href="#contact">Start a project</a><a class="btn" href="#work">See the work</a></p>
+    </div>
+    <p class="closer">Look closely and everything is boxes.</p>
+    <p class="hint" aria-hidden="true">Drag the photo</p>
+  </div>
+</section>
+
+<section class="work pin" id="work" data-scene="work" style="--len:9" aria-labelledby="work-h">
+  <div class="stage">
+    <h2 id="work-h" class="split">Same boxes, five websites</h2>
+    <div class="frame" id="frame"></div>
+    <div class="projs">
+      {projects.map(p => (
+        <article class="proj" id={p.id}>
+          <Shot id={p.id} alt={p.alt} />
+          <div class="about">
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <p class="stack">{p.stack}</p>
+            <a class="btn" href={p.url} target="_blank" rel="noopener">{p.label}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <ol class="tabs" aria-label="Projects">{projects.map(p => <li><a href={`#${p.id}`}><i></i><span>{p.name}</span></a></li>)}</ol>
+  </div>
+</section>
+
+<section class="hundred pin" data-scene="hundred" style="--len:5" aria-labelledby="hun-h">
+  <div class="stage">
+    <div class="cells" id="cells" aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i class:list={{ on: i < 11 }}></i>)}</div>
+    <div class="tell">
+      <div class="ask">
+        <h2 id="hun-h" class="split">Picture 100 visits to my course page</h2>
+        <p class="count" id="count" aria-hidden="true"><b>100</b><span>started scrolling</span></p>
+      </div>
+      <ol class="steps">{funnel.map(([n, t]) => <li><b>{n}</b> <span>{t}</span></li>)}</ol>
+      <div class="so">
+        <p>So I put the price on the first screen too, next to a buy button. Six in ten clicks on “buy” came from that one button.</p>
+        <p class="note">Worked out from 2,030 real visits to the Harinesia page, 30 October to 21 November 2026.</p>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Throw them around</p>
+  </div>
+</section>
+
+<section class="station pin" id="about" data-scene="station" style="--len:2.8" aria-labelledby="ab-h">
+  <div class="stage">
+    <Person id="station" alt="Muhammad on a train platform with a camera in hand" />
+    <div class="board">
+      <h2 id="ab-h" class="split">I work from Indonesia</h2>
+      <p>I’ve worked with teams in Australia, Canada and the United States, almost always remotely. You get clear updates and a live link to click, whatever the time is where you are.</p>
+      <dl class="clocks">{clocks.map(c => <div><dt>{c.place}</dt><dd data-tz={c.tz}>--:--</dd></div>)}</dl>
+    </div>
+  </div>
+</section>
+
+<section class="speed pin" data-scene="speed" style="--len:4" aria-labelledby="sp-h">
+  <div class="stage">
+    <h2 id="sp-h" class="split">I make slow sites fast</h2>
+    <div class="runs">
+      {speed.map(s => (
+        <figure data-from={s.from} data-to={s.to}>
+          <div class="score"><span class="sr">From {s.from} to {s.to}</span><b aria-hidden="true">{s.to}</b></div>
+          <figcaption><b>{s.from} to {s.to}.</b> {s.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="note">Speed scores out of 100, from Google’s Lighthouse test.</p>
+    <p class="hint" aria-hidden="true">Press and hold</p>
+  </div>
+</section>
+
+<section class="exp pin" id="experience" data-scene="exp" style="--len:5.4" aria-labelledby="exp-h">
+  <div class="stage">
+    <h2 id="exp-h" class="split">Where I’ve worked, stacked</h2>
+    <div class="tower" aria-hidden="true"></div>
+    <ol class="jobs">
+      {jobs.map(j => <li><h3>{j.name}</h3><p class="when">{j.when}<br>{j.where}</p><p>{j.text}</p></li>)}
+    </ol>
+    <p class="hint" aria-hidden="true">Drag to turn it</p>
+  </div>
+</section>
+
+<section class="tools pin" data-scene="tools" style="--len:2.6" aria-labelledby="tools-h">
+  <div class="stage">
+    <h2 id="tools-h" class="split">What I build with</h2>
+    <ul id="keys">{tools.map(t => <li><span>{t}</span></li>)}</ul>
+  </div>
+</section>
+
+<section class="how pin" data-scene="how" style="--len:4.6" aria-labelledby="how-h">
+  <div class="stage">
+    <h2 id="how-h" class="split">How a project goes</h2>
+    <div class="shape" aria-hidden="true"></div>
+    <dl class="steps4">{steps.map(s => <div><dt>{s.name}</dt><dd>{s.text}</dd></div>)}</dl>
+  </div>
+</section>
+</main>
+
+<footer>
+<div class="contact pin" id="contact" data-scene="contact" style="--len:2.6">
+  <div class="stage">
+    <h2>Your box goes here</h2>
+    <div class="slot" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="ask">
+  <div class="quiz">
+    <form id="ask" action="/api/contact" method="post">
+      <div class="prog">
+        <p id="at" aria-live="polite">Five quick questions, then your details.</p>
+        <div class="cubes" aria-hidden="true">{quiz.map(() => <i></i>)}</div>
+        <button type="button" class="back" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" class="next" aria-label="Next question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="qs">
+        {quiz.map((q, i) => <fieldset>
+          <legend tabindex="-1">{q.ask}</legend>
+          {q.note && <p class="hint2">{q.note}</p>}
+          <div class="opts">{q.options.map((o, n) => <label><input type="radio" name={`q${i + 1}`} value={n} required /><span>{o}</span></label>)}</div>
+        </fieldset>)}
+        <fieldset class="you">
+          <legend tabindex="-1">Where do I reply?</legend>
+          <div class="two">
+            <label>Your name<input name="name" autocomplete="name" maxlength={limits.name} required /></label>
+            <label>Email or WhatsApp<input name="reply" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength={limits.reply} required /></label>
+          </div>
+          <label>Anything else? (optional)<textarea name="message" rows="2" maxlength={limits.message}></textarea></label>
+          <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+          {turnstileKey && <div class="human" id="human" data-key={turnstileKey}><noscript>The spam check needs JavaScript. Without it, please email me instead.</noscript></div>}
+          <p class="err" id="err" role="alert"></p>
+          <button class="send" type="submit">Send it</button>
+        </fieldset>
+      </div>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><p class="big">Got it, <span id="who"></span>.</p><p>Your answers just landed on my phone. I’ll reply to <b id="where"></b>.</p></div>
+  </div>
+  <div class="say">
+    <p>Rather just write?</p>
+    <a class="mail" href={`mailto:${email}`}>{email}</a>
+    <ul>
+      <li><a href="https://wa.link/5j0xdl" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><button type="button" id="copy" data-email={email}>Copy email</button></li>
+      <li><a href="https://www.linkedin.com/in/muhammad-basurah/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ememdeee" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="old">Built with Astro. The same 1,200 boxes made every scene you scrolled through. <a href="/index-v2.html">The old site was a slide deck.</a></p>
+  </div>
+</div>
+</footer>
+<script src="../scripts/main.ts"></script>
+<script src="../scripts/ask.ts"></script>
+</Base>

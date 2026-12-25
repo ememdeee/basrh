@@ -1,0 +1,10 @@
+---
+// A photo in three parts: as taken, the wall behind, and the person cut out, so the boxes can give it depth.
+const { id, alt, eager = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.webp', { eager: true });
+const f = (n: string) => files[`../assets/photos/${id}${n}.webp`].default;
+const full = f(''), back = f('-back'), cut = f('-cut');
+---
+<div class="plate" data-photo={id} data-back={back.src} data-cut={cut.src}>
+  <img src={full.src} width={full.width} height={full.height} alt={alt} {...(eager ? { fetchpriority: 'high' } : { loading: 'lazy', decoding: 'async' })}>
+</div>

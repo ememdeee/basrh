@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs><clipPath id="c"><rect width="64" height="64" rx="16"/></clipPath></defs>
-<g clip-path="url(#c)">
-<rect width="64" height="64" fill="#2E3BFF"/>
-<circle cx="52" cy="12" r="6" fill="none" stroke="#FFD23F" stroke-width="4.5"/>
-<circle cx="10" cy="55" r="7" fill="#FF5FA2"/>
-<path d="M21 15V49M21 15H33a8.7 8.7 0 0 1 0 17.4H21M21 32.4H35a8.3 8.3 0 0 1 0 16.6H21" transform="rotate(-8 32 32)" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g></svg>

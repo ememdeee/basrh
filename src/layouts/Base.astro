@@ -1,0 +1,60 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { email } from '../data/site';
+
+const title = 'Muhammad Basurah · Front-End Engineer';
+const description = 'Muhammad Basurah is a front-end engineer in Indonesia with 5+ years of building fast websites that fit every screen, in Next.js, WordPress, HubSpot and Shopify.';
+const social = 'Every website is a stack of boxes. I build them in Next.js, WordPress, HubSpot and Shopify, remotely from Indonesia.';
+const url = new URL('/', Astro.site).href;
+const og = new URL('/og.jpg', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${url}#person`, name: 'Muhammad Basurah', jobTitle: 'Front-End Engineer', url, email: `mailto:${email}`, sameAs: ['https://www.linkedin.com/in/muhammad-basurah/', 'https://github.com/ememdeee'] },
+    { '@type': 'WebSite', '@id': `${url}#website`, name: 'Basrh', url, inLanguage: 'en', publisher: { '@id': `${url}#person` } },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Basrh">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={social}>
+<meta property="og:image" content={og}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Basurah, Front-End Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={social}>
+<meta name="twitter:image" content={og}>
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+{/* The moving layout needs motion allowed, some height and WebGL 2. If the engine never arrives, go back to the plain page. */}
+<script is:inline>
+(function(d){if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerHeight>=520&&window.WebGL2RenderingContext){d.classList.add('move');addEventListener('load',function(){setTimeout(function(){if(!window.boxes)d.classList.remove('move')},4000)})}})(document.documentElement)
+</script>
+<noscript><style is:inline>.clocks{display:none!important}</style></noscript>
+<Font cssVariable="--font-box" preload />
+<Font cssVariable="--font-text" preload />
+</head>
+<body>
+<slot />
+</body>
+</html>

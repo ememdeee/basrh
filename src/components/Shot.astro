@@ -1,0 +1,10 @@
+---
+// A client screenshot: the phone version on small screens, the desktop one above that.
+const { id, alt } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.webp', { eager: true });
+const d = files[`../assets/shots/${id}-d.webp`].default, m = files[`../assets/shots/${id}-m.webp`].default;
+---
+<picture class="shot" data-d={d.src} data-m={m.src}>
+  <source media="(max-width:820px)" srcset={m.src} width={m.width} height={m.height}>
+  <img src={d.src} width={d.width} height={d.height} alt={alt} loading="lazy" decoding="async">
+</picture>
